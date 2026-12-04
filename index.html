@@ -331,6 +331,28 @@ function saveDraft(){ try { localStorage.setItem(DRAFT_KEY, JSON.stringify({ ste
 function loadDraft(){ try { const raw = localStorage.getItem(DRAFT_KEY); if (!raw) return false; const d = JSON.parse(raw); if (d && d.data) { Object.assign(state.data, d.data); state.step = Math.min(Number(d.step) || 0, REVIEW_STEP); return true; } } catch(e){} return false; }
 function clearDraft(){ try { localStorage.removeItem(DRAFT_KEY); } catch(e){} }
 
+/* ---------------------------- screen navigation --------------------------- */
+/* Every screen change is pushed onto the browser history, so the back button
+   returns to the previous screen instead of leaving the form mid-way. */
+const screens = [];
+function screenSnapshot(){ return { mode: state.mode, step: state.step, editing: state.editing }; }
+function replaceScreen(){
+  screens.length = 0;
+  screens.push(screenSnapshot());
+  try { history.replaceState({ s: 0 }, ''); } catch (e) {}
+}
+function pushScreen(){
+  screens.push(screenSnapshot());
+  try { history.pushState({ s: screens.length - 1 }, ''); } catch (e) {}
+}
+window.addEventListener('popstate', () => {
+  if (screens.length < 2) return;
+  screens.pop();
+  const prev = screens[screens.length - 1];
+  state.mode = prev.mode; state.step = prev.step; state.editing = prev.editing;
+  render(true);
+});
+
 /* ------------------------------- helpers --------------------------------- */
 function toast(msg){ const t = $('toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('on'), 3200); }
 function showErr(msg){ const e = $('stepErr'); if (!e) return; e.textContent = msg; e.classList.add('on'); e.scrollIntoView({ block:'center', behavior:'smooth' }); }
@@ -562,6 +584,16 @@ function syncAckNext(){
   const a = state.data.acknowledgments;
   n.disabled = !(a.onsite && a.hours && a.truthful);
 }
+/* Moves to a step and remembers the screen so Back returns here. */
+function advanceTo(step, push){
+  state.editing = null;
+  state.step = Math.max(0, Math.min(REVIEW_STEP, step));
+  saveDraft();
+  if (push) pushScreen();
+  render(true);
+  window.scrollTo({ top:0, behavior:'smooth' });
+}
+
 async function advance(btn){
   hideErr();
   const s = STEPS[state.step], d = state.data;
