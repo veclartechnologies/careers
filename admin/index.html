@@ -164,304 +164,7 @@ tbody tr:hover{background:rgba(213,166,42,.07);cursor:pointer}
  .topbar h1{font-size:19px}
 }
 </style>
-<script>
-    (function() {
-        var buffer = window.__base44_preview_native_failures;
-        if (!buffer || buffer.version !== 1 || !Array.isArray(buffer.entries)) {
-            buffer = { version: 1, entries: [], listenersInstalled: false };
-            window.__base44_preview_native_failures = buffer;
-        }
-        if (buffer.listenersInstalled) return;
-        function value(object, key) {
-            return object && typeof object[key] === 'string' ? object[key] : '';
-        }
-        function append(message) {
-            if (!message) return;
-            var normalizedMessage = String(message).slice(0, 5000);
-            for (var index = buffer.entries.length - 1; index >= 0; index--) {
-                var existing = buffer.entries[index];
-                if (existing && existing.level === 'error' && existing.message === normalizedMessage) {
-                    buffer.entries.splice(index, 1);
-                }
-            }
-            buffer.entries.push({
-                level: 'error',
-                message: normalizedMessage,
-                timestamp: Date.now()
-            });
-            if (buffer.entries.length > 100) {
-                buffer.entries.splice(0, buffer.entries.length - 100);
-            }
-        }
-        buffer.append = append;
-        function handleError(event) {
-            var target = event && event.target;
-            var tagName = value(target, 'tagName').toLowerCase() || 'window';
-            var isModule = tagName === 'script' && value(target, 'type').toLowerCase() === 'module';
-            var resourceType = isModule ? 'module' : tagName;
-            var url = value(target, 'src') || value(target, 'href') || value(event, 'filename');
-            var detail = value(event, 'message') || value(event && event.error, 'message');
-            var prefix = tagName === 'window' ? 'Native browser error' : 'Failed to load ' + resourceType;
-            append(prefix + (url ? ' ' + url : '') + (detail ? ': ' + detail : ''));
-        }
-        function rejectionReason(reason) {
-            if (typeof reason === 'string') return reason;
-            var message = value(reason, 'message');
-            if (message) return message;
-            try { return JSON.stringify(reason) || String(reason); }
-            catch (e) { return String(reason); }
-        }
-        function handleRejection(event) {
-            append('Unhandled promise rejection: ' + rejectionReason(event && event.reason));
-        }
-        function handleCspViolation(event) {
-            var blockedUri = value(event, 'blockedURI') || 'resource';
-            var directive = value(event, 'violatedDirective');
-            append('Content Security Policy blocked ' + blockedUri + (directive ? ' (' + directive + ')' : ''));
-        }
-        function overlayText(root, selector) {
-            var element = root && root.querySelector(selector);
-            return value(element, 'textContent').trim();
-        }
-        function captureViteOverlay(overlay) {
-            var root = overlay && overlay.shadowRoot;
-            var message = overlayText(root, '.message-body');
-            if (!message) return;
-            var plugin = overlayText(root, '.plugin');
-            var details = ['Vite build error: ' + (plugin ? plugin + ' ' : '') + message];
-            var file = overlayText(root, '.file');
-            var frame = overlayText(root, '.frame');
-            var stack = overlayText(root, '.stack');
-            if (file) details.push('File: ' + file);
-            if (frame) details.push(frame);
-            if (stack) details.push(stack);
-            append(details.join(String.fromCharCode(10)));
-        }
-        function captureViteOverlays(node) {
-            if (!node || node.nodeType !== 1) return;
-            if (node.matches && node.matches('vite-error-overlay')) captureViteOverlay(node);
-            if (!node.querySelectorAll) return;
-            var overlays = node.querySelectorAll('vite-error-overlay');
-            for (var index = 0; index < overlays.length; index++) captureViteOverlay(overlays[index]);
-        }
-        window.addEventListener('error', handleError, true);
-        window.addEventListener('unhandledrejection', handleRejection);
-        window.addEventListener('securitypolicyviolation', handleCspViolation);
-        if (typeof MutationObserver !== 'undefined' && document.documentElement) {
-            captureViteOverlays(document.documentElement);
-            new MutationObserver(function(records) {
-                for (var recordIndex = 0; recordIndex < records.length; recordIndex++) {
-                    var nodes = records[recordIndex].addedNodes;
-                    for (var nodeIndex = 0; nodeIndex < nodes.length; nodeIndex++) {
-                        captureViteOverlays(nodes[nodeIndex]);
-                    }
-                }
-            }).observe(document.documentElement, { childList: true, subtree: true });
-        }
-        buffer.listenersInstalled = true;
-    })();
-    </script><script data-preview-data-env-pin="true">
-    (function() {
-        var KEY = 'base44_data_env';
-        var APP_API_PATH = "/api/apps/6aff61c90c6ada98e05123ee/";
-        var STORAGE_KEY = KEY + ':' + APP_API_PATH;
-        var API_ORIGINS = ["https://app.base44.com", "https://base44.app"].map(function(u) { return new URL(u).origin; });
-        var REQUEST_INIT_KEYS = [
-            'method', 'headers', 'credentials', 'mode', 'cache', 'redirect',
-            'referrer', 'referrerPolicy', 'integrity', 'keepalive', 'signal', 'priority',
-        ];
-        var env = new URLSearchParams(window.location.search).get(KEY);
-        try {
-            if (env === 'dev' || env === 'prod') sessionStorage.setItem(STORAGE_KEY, env);
-            else env = sessionStorage.getItem(STORAGE_KEY);
-        } catch (e) {}
-        if (env !== 'dev' && env !== 'prod') return;
-        function pin(url) {
-            try {
-                var u = new URL(url, window.location.href);
-                var sameOrigin = u.origin === window.location.origin;
-                if (!sameOrigin && API_ORIGINS.indexOf(u.origin) === -1) return url;
-                // The app's own server routes and TanStack server functions build
-                // their SDK client from this request, so they need the selection too.
-                var appServerPath = sameOrigin && (
-                    u.pathname.startsWith('/api/') || u.pathname.startsWith('/_serverFn/')
-                );
-                if (!appServerPath && !u.pathname.startsWith(APP_API_PATH)) return url;
-                // Privileged function/agent routes trust this app's Preview host,
-                // not a dev parameter sent to the generic SDK API origin.
-                if (u.origin !== window.location.origin && (
-                    u.pathname.startsWith(APP_API_PATH + 'functions/') ||
-                    u.pathname.startsWith(APP_API_PATH + 'agents/')
-                )) {
-                    u = new URL(u.pathname + u.search + u.hash, window.location.origin);
-                }
-                u.searchParams.set(KEY, env);
-                return u.toString();
-            } catch (e) { return url; }
-        }
-        var origFetch = window.fetch;
-        window.fetch = function(input, init) {
-            if (typeof input === 'string' || input instanceof URL) {
-                return origFetch.call(this, pin(String(input)), init);
-            }
-            if (!input || !input.url) return origFetch.call(this, input, init);
-            var pinned = pin(input.url);
-            if (pinned === input.url) return origFetch.call(this, input, init);
-            try {
-                input = new Request(input, init);
-                if (!input.keepalive || !input.body) {
-                    return origFetch.call(this, new Request(pinned, input));
-                }
-                // RequestInit exposes an existing body as a stream, which Fetch
-                // forbids with keepalive. Buffer only that case, after init overrides.
-                var self = this;
-                return input.blob().then(function(body) {
-                    var rebuilt = { body: body };
-                    REQUEST_INIT_KEYS.forEach(function(key) {
-                        if (input[key] !== undefined) rebuilt[key] = input[key];
-                    });
-                    return origFetch.call(self, new Request(pinned, rebuilt));
-                });
-            } catch (error) { return Promise.reject(error); }
-        };
-        var origOpen = XMLHttpRequest.prototype.open;
-        XMLHttpRequest.prototype.open = function(method, url) {
-            arguments[1] = pin(String(url));
-            return origOpen.apply(this, arguments);
-        };
-    })();
-    </script><script defer data-preview-inject="true" data-parent-origins="https://app.base44.com https://superagent.base44.com" data-app-id="6aff61c90c6ada98e05123ee" data-preview-type="latest_preview" data-rum-app-id="db50c921-10c3-4f12-bccb-950fa174b708" data-rum-client-token="pubfe8a4f2972b412b4556fd67e77f82cb4" data-dd-site="datadoghq.com" src="https://app.base44.com/builder-bridge.js?t=1795451194"></script><script>
-    (function() {
-        var IGNORE = { SCRIPT: 1, STYLE: 1, LINK: 1, META: 1, NOSCRIPT: 1, TEMPLATE: 1 };
-        const fire = () => window.parent.postMessage({ type: 'IFRAME_CONTENT_READY' }, '*');
-        function check() {
-            var body = document.body;
-            if (!body) return false;
-            for (var idx = 0; idx < body.children.length; idx++) {
-                if (!IGNORE[body.children[idx].tagName]) return true;
-            }
-            return false;
-        }
-        function start() {
-            if (check()) { fire(); return; }
-            var observer = new MutationObserver(function() {
-                if (check()) { fire(); observer.disconnect(); }
-            });
-            observer.observe(document.documentElement, { childList: true, subtree: true });
-        }
-        if (document.body) { start(); }
-        else { document.addEventListener('DOMContentLoaded', start, { once: true }); }
-    })();
-    </script><script>
-    (function() {
-        if (window.self === window.top) return;
-        var APP_ID = "6aff61c90c6ada98e05123ee";
-        var PREVIEW_TYPE = "latest_preview";
-        var on404 = false;
-        var booted = false;
-        function detect() { return !!document.querySelector('[data-source-location^="PageNotFound:"]'); }
-        function payload() { return { app_id: APP_ID, preview_type: PREVIEW_TYPE, url_path: window.location.pathname }; }
-        function tick() {
-            var now = detect();
-            if (now && !on404) {
-                on404 = true;
-                window.parent.postMessage({ type: 'PREVIEW_PAGE_NOT_FOUND', payload: payload() }, '*');
-            } else if (!now && (on404 || !booted)) {
-                // On first tick of a fresh document, emit a cleared signal even when
-                // not currently on a 404 — the parent may have latched is404=true from
-                // a previous document at the same URL (e.g. after an iframe reload).
-                on404 = false;
-                window.parent.postMessage({ type: 'PREVIEW_PAGE_NOT_FOUND_CLEARED', payload: payload() }, '*');
-            }
-            booted = true;
-        }
-        function start() {
-            tick();
-            new MutationObserver(tick).observe(document.body, { childList: true, subtree: true });
-        }
-        if (document.body) { start(); }
-        else { document.addEventListener('DOMContentLoaded', start, { once: true }); }
-    })();
-    </script><script>
-    (function() {
-        if (window.self === window.top) return;
-        var HEADINGS = ["Your app will appear here", "Your app starts here"];
-        var shown = false;
-        var booted = false;
-        var documentId = Math.random().toString(36).slice(2);
-        function detect() {
-            var hs = document.getElementsByTagName('h1');
-            for (var i = 0; i < hs.length; i++) {
-                if (HEADINGS.indexOf((hs[i].textContent || '').trim()) !== -1) return true;
-            }
-            return false;
-        }
-        function payload() { return { app_id: "6aff61c90c6ada98e05123ee", preview_type: "latest_preview", url_path: window.location.pathname, document_id: documentId }; }
-        function tick() {
-            var now = detect();
-            if (now && !shown) {
-                shown = true;
-                window.parent.postMessage({ type: 'PREVIEW_TEMPLATE_HOME_SHOWN', payload: payload() }, '*');
-            } else if (!now && (shown || !booted)) {
-                shown = false;
-                window.parent.postMessage({ type: 'PREVIEW_TEMPLATE_HOME_CLEARED', payload: payload() }, '*');
-            }
-            booted = true;
-        }
-        function start() {
-            tick();
-            new MutationObserver(tick).observe(document.body, { childList: true, subtree: true, characterData: true });
-        }
-        if (document.body) { start(); }
-        else { document.addEventListener('DOMContentLoaded', start, { once: true }); }
-    })();
-    </script><script>
-    (function() {
-        if (window.self === window.top) return;
-        function postUnsupported(reason) {
-            window.parent.postMessage({
-                type: 'IFRAME_FIRST_CONTENTFUL_PAINT_UNSUPPORTED',
-                payload: { reason: reason, userAgent: navigator.userAgent }
-            }, '*');
-        }
-        if (typeof PerformanceObserver === 'undefined') {
-            postUnsupported('no_performance_observer');
-            return;
-        }
-        try {
-            var obs = new PerformanceObserver(function(list) {
-                var entries = list.getEntries();
-                for (var i = 0; i < entries.length; i++) {
-                    if (entries[i].name === 'first-contentful-paint') {
-                        obs.disconnect();
-                        window.parent.postMessage({ type: 'IFRAME_FIRST_CONTENTFUL_PAINT' }, '*');
-                        return;
-                    }
-                }
-            });
-            obs.observe({ type: 'paint', buffered: true });
-        } catch (e) {
-            postUnsupported('observe_threw:' + (e && e.name ? e.name : 'Error'));
-        }
-    })();
-    </script><script>
-    (function() {
-        if (window.self === window.top) return;
-        var lastUrl = window.location.href;
-        function notify() {
-            var url = window.location.href;
-            if (url === lastUrl) return;
-            lastUrl = url;
-            window.parent.postMessage({ type: 'APP_CHANGED_URL', url: url }, '*');
-        }
-        var origPush = history.pushState.bind(history);
-        history.pushState = function() { origPush.apply(history, arguments); notify(); };
-        var origReplace = history.replaceState.bind(history);
-        history.replaceState = function() { origReplace.apply(history, arguments); notify(); };
-        window.addEventListener('popstate', notify);
-        window.parent.postMessage({ type: 'APP_CHANGED_URL', url: window.location.href }, '*');
-    })();
-    </script></head>
+</head>
 <body>
 
 <div class="login" id="loginView" hidden>
@@ -496,7 +199,7 @@ tbody tr:hover{background:rgba(213,166,42,.07);cursor:pointer}
 <div class="toast" id="toast"></div>
 
 <script>
-const VECLAR_CONFIG = { API_URL: 'https://script.google.com/macros/s/AKfycbyRNlBVgt7pr5YBHqFNM2C1ZrAg2_wDTOW_g5m4jkLrTxHp4f6V-pz_UPk-_02PFKzVNg/exec', LOGO_URL: 'https://raw.githubusercontent.com/veclartechnologies/nexus/refs/heads/main/logo_vt.png' };
+const VECLAR_CONFIG = { API_URL: 'https://script.google.com/macros/s/AKfycbyRUoD1a9w16XNVr4ExJ6d_Kl2oEYW0SHQitK8nivt9PHGIkIgL94aLkaLIBxAqQOo_Qw/exec', LOGO_URL: 'https://raw.githubusercontent.com/veclartechnologies/nexus/refs/heads/main/logo_vt.png' };
 const $ = id => document.getElementById(id);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
 const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -756,7 +459,7 @@ function filteredApps(){
     if (f.from && day < f.from) return false;
     if (f.to && day > f.to) return false;
     if (q) {
-      const hay = [a.applicationId, a.name, a.email, a.whatsapp, a.city, a.area, a.education, a.experience, a.campaignsText].join(' ').toLowerCase();
+      const hay = [a.applicationId, a.name, a.email, a.whatsapp].join(' ').toLowerCase();
       if (hay.indexOf(q) === -1) return false;
     }
     return true;
@@ -777,7 +480,7 @@ function renderApps(){
   $('exportBtn').onclick = exportCsv;
   $('view').innerHTML =
     '<div class="panel"><div class="filters">' +
-      '<input type="text" id="fSearch" placeholder="Search name, email, phone, city…" value="' + esc(f.search) + '">' +
+      '<input type="text" id="fSearch" placeholder="Search name, email, phone…" value="' + esc(f.search) + '">' +
       '<select id="fStatus">' + ['All'].concat(STATUSES).map(s => '<option' + (f.status === s ? ' selected' : '') + '>' + s + '</option>').join('') + '</select>' +
       '<input type="date" id="fFrom" value="' + esc(f.from) + '" title="From date">' +
       '<input type="date" id="fTo" value="' + esc(f.to) + '" title="To date">' +
@@ -798,8 +501,8 @@ function drawTable(){
   const pages = Math.max(1, Math.ceil(list.length / S.pageSize));
   if (S.page > pages) S.page = pages;
   const slice = list.slice((S.page - 1) * S.pageSize, (S.page - 1) * S.pageSize + S.pageSize);
-  box.innerHTML = '<div class="tblwrap"><table><thead><tr><th>Application ID</th><th>Candidate</th><th>Email</th><th>WhatsApp</th><th>City</th><th>Education</th><th>Experience</th><th>Preferred batch</th><th>Assigned batch</th><th>Submitted (PKT)</th><th>Status</th></tr></thead><tbody>' +
-    slice.map(a => '<tr data-open="' + esc(a.applicationId) + '"><td>' + esc(a.applicationId) + '</td><td><b style="color:#fff">' + esc(a.name) + '</b></td><td>' + esc(a.email) + '</td><td>' + esc(a.whatsapp) + '</td><td>' + esc(a.city) + '</td><td>' + esc(a.education) + '</td><td>' + esc(a.experience) + '</td><td>' + esc(a.preferredBatchLabel || '—') + '</td><td>' + esc(a.trainingBatchLabel || '—') + '</td><td>' + esc(pkt(a.submittedAt)) + '</td><td>' + badge(a.status) + '</td></tr>').join('') +
+  box.innerHTML = '<div class="tblwrap"><table><thead><tr><th>Application ID</th><th>Candidate</th><th>Email</th><th>WhatsApp</th><th>Assigned batch</th><th>Submitted (PKT)</th><th>Status</th></tr></thead><tbody>' +
+    slice.map(a => '<tr data-open="' + esc(a.applicationId) + '"><td>' + esc(a.applicationId) + '</td><td><b style="color:#fff">' + esc(a.name) + '</b></td><td>' + esc(a.email) + '</td><td>' + esc(a.whatsapp) + '</td><td>' + esc(a.trainingBatchLabel || '—') + '</td><td>' + esc(pkt(a.submittedAt)) + '</td><td>' + badge(a.status) + '</td></tr>').join('') +
     '</tbody></table></div>' +
     '<div class="pager"><span>' + list.length + ' application' + (list.length === 1 ? '' : 's') + ' · page ' + S.page + ' of ' + pages + '</span><span class="row">' +
     '<button class="btn btn-g btn-sm" id="prevPage"' + (S.page <= 1 ? ' disabled' : '') + '>Previous</button>' +
@@ -848,20 +551,16 @@ function renderDetail(){
     '<option value="' + esc(b.date) + '"' + (a.trainingBatch === b.date ? ' selected' : '') + '>' + esc(b.label) + ' · ' + b.assigned + '/' + b.capacity + '</option>').join('');
   modal(
     '<div class="mhead"><div><h2>' + esc(a.name) + '</h2><p>' + esc(a.applicationId) + ' · ' + esc(a.email) + ' · ' + esc(a.whatsapp) + '</p></div><div class="row">' + badge(a.status) + '<button class="x" id="mClose">×</button></div></div>' +
-    '<div class="sec"><h4>Personal & location</h4>' + kv([['City / area', a.city + ' — ' + a.area], ['Commute', a.distanceKm ? a.distanceKm + ' km one way' : 'Unavailable'], ['Age / gender', a.age + ' · ' + a.gender], ['Accent self-rating', a.accent], ['Employment', a.employmentStatus]]) + '</div>' +
-    '<div class="sec"><h4>Education & experience</h4>' + kv([['Highest education', a.education], ['Last organization', a.previousOrganization], ['Experience', a.experience]]) + '</div>' +
-    '<div class="sec"><h4>Campaign experience</h4><div class="chips">' + (a.campaigns.length ? a.campaigns.map(c => '<span class="chip">' + esc(c) + '</span>').join('') : '<span class="hint">None recorded</span>') + '</div>' + (a.campaigns.indexOf('Other') !== -1 && a.campaignOther ? '<p class="hint" style="margin:10px 0 0">Other: ' + esc(a.campaignOther) + '</p>' : '') + '</div>' +
     '<div class="sec"><h4>Files</h4>' +
       fileCard('resume', 'Resume', a.resumeName || 'resume.pdf', a.resumeUrl, (a.resumeSizeKB || '?') + ' KB') +
       fileCard('audio', 'Audio assessment', a.audioDuration ? a.audioDuration + ' second recording' : 'Recording', a.audioUrl, a.audioDuration ? a.audioDuration + 's' : '') +
     '</div>' +
     '<div class="sec"><h4>Acknowledgments</h4>' + kv([['On-site (DHA Phase 1)', a.acks && a.acks.onsite ? 'Accepted' : 'Not accepted'], ['Working hours 7 PM – 4 AM', a.acks && a.acks.hours ? 'Accepted' : 'Not accepted'], ['Accuracy confirmed', a.acks && a.acks.truthful ? 'Accepted' : 'Not accepted'], ['Submitted (PKT)', pkt(a.submittedAt)]]) + '</div>' +
     '<div class="sec"><h4>Training batch</h4>' +
-      '<div class="field"><label>Preferred batch</label><input type="text" value="' + esc(a.preferredBatchLabel || 'Not selected') + '" readonly></div>' +
       '<div class="field"><label>Assigned batch</label><select id="dBatch">' + batchOpts + '</select></div>' +
       '<div class="err" id="bErr2"></div>' +
       '<div class="row"><button class="btn btn-g btn-sm" id="saveBatch">Save batch</button><button class="btn btn-bad btn-sm" id="removeBatch">Remove from batch</button></div>' +
-      '<p class="hint">No batch is assigned until HR selects one — the preferred batch above is the candidate\'s own choice. Moving or removing a candidate updates their batch immediately and is logged.</p></div>' +
+      '<p class="hint">No batch is assigned until HR selects one. Moving or removing a candidate updates their batch immediately and is logged.</p></div>' +
     '<div class="sec"><h4>Update status</h4>' +
       '<div class="field"><label>Status</label><select id="dStatus">' + STATUSES.map(s => '<option' + (a.status === s ? ' selected' : '') + '>' + s + '</option>').join('') + '</select></div>' +
       '<div id="statusExtra"></div>' +
