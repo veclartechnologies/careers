@@ -206,304 +206,7 @@ select option{background:#1c1d26;color:#f7f4ec}
 @media(max-width:560px){.wrap{padding:18px 14px 160px}.card{padding:22px 17px;border-radius:20px}.kv{grid-template-columns:1fr;gap:2px 0}.kv dd{margin-bottom:8px}.bt span{display:none}.stage{display:none}.jdfacts{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
-<script>
-    (function() {
-        var buffer = window.__base44_preview_native_failures;
-        if (!buffer || buffer.version !== 1 || !Array.isArray(buffer.entries)) {
-            buffer = { version: 1, entries: [], listenersInstalled: false };
-            window.__base44_preview_native_failures = buffer;
-        }
-        if (buffer.listenersInstalled) return;
-        function value(object, key) {
-            return object && typeof object[key] === 'string' ? object[key] : '';
-        }
-        function append(message) {
-            if (!message) return;
-            var normalizedMessage = String(message).slice(0, 5000);
-            for (var index = buffer.entries.length - 1; index >= 0; index--) {
-                var existing = buffer.entries[index];
-                if (existing && existing.level === 'error' && existing.message === normalizedMessage) {
-                    buffer.entries.splice(index, 1);
-                }
-            }
-            buffer.entries.push({
-                level: 'error',
-                message: normalizedMessage,
-                timestamp: Date.now()
-            });
-            if (buffer.entries.length > 100) {
-                buffer.entries.splice(0, buffer.entries.length - 100);
-            }
-        }
-        buffer.append = append;
-        function handleError(event) {
-            var target = event && event.target;
-            var tagName = value(target, 'tagName').toLowerCase() || 'window';
-            var isModule = tagName === 'script' && value(target, 'type').toLowerCase() === 'module';
-            var resourceType = isModule ? 'module' : tagName;
-            var url = value(target, 'src') || value(target, 'href') || value(event, 'filename');
-            var detail = value(event, 'message') || value(event && event.error, 'message');
-            var prefix = tagName === 'window' ? 'Native browser error' : 'Failed to load ' + resourceType;
-            append(prefix + (url ? ' ' + url : '') + (detail ? ': ' + detail : ''));
-        }
-        function rejectionReason(reason) {
-            if (typeof reason === 'string') return reason;
-            var message = value(reason, 'message');
-            if (message) return message;
-            try { return JSON.stringify(reason) || String(reason); }
-            catch (e) { return String(reason); }
-        }
-        function handleRejection(event) {
-            append('Unhandled promise rejection: ' + rejectionReason(event && event.reason));
-        }
-        function handleCspViolation(event) {
-            var blockedUri = value(event, 'blockedURI') || 'resource';
-            var directive = value(event, 'violatedDirective');
-            append('Content Security Policy blocked ' + blockedUri + (directive ? ' (' + directive + ')' : ''));
-        }
-        function overlayText(root, selector) {
-            var element = root && root.querySelector(selector);
-            return value(element, 'textContent').trim();
-        }
-        function captureViteOverlay(overlay) {
-            var root = overlay && overlay.shadowRoot;
-            var message = overlayText(root, '.message-body');
-            if (!message) return;
-            var plugin = overlayText(root, '.plugin');
-            var details = ['Vite build error: ' + (plugin ? plugin + ' ' : '') + message];
-            var file = overlayText(root, '.file');
-            var frame = overlayText(root, '.frame');
-            var stack = overlayText(root, '.stack');
-            if (file) details.push('File: ' + file);
-            if (frame) details.push(frame);
-            if (stack) details.push(stack);
-            append(details.join(String.fromCharCode(10)));
-        }
-        function captureViteOverlays(node) {
-            if (!node || node.nodeType !== 1) return;
-            if (node.matches && node.matches('vite-error-overlay')) captureViteOverlay(node);
-            if (!node.querySelectorAll) return;
-            var overlays = node.querySelectorAll('vite-error-overlay');
-            for (var index = 0; index < overlays.length; index++) captureViteOverlay(overlays[index]);
-        }
-        window.addEventListener('error', handleError, true);
-        window.addEventListener('unhandledrejection', handleRejection);
-        window.addEventListener('securitypolicyviolation', handleCspViolation);
-        if (typeof MutationObserver !== 'undefined' && document.documentElement) {
-            captureViteOverlays(document.documentElement);
-            new MutationObserver(function(records) {
-                for (var recordIndex = 0; recordIndex < records.length; recordIndex++) {
-                    var nodes = records[recordIndex].addedNodes;
-                    for (var nodeIndex = 0; nodeIndex < nodes.length; nodeIndex++) {
-                        captureViteOverlays(nodes[nodeIndex]);
-                    }
-                }
-            }).observe(document.documentElement, { childList: true, subtree: true });
-        }
-        buffer.listenersInstalled = true;
-    })();
-    </script><script data-preview-data-env-pin="true">
-    (function() {
-        var KEY = 'base44_data_env';
-        var APP_API_PATH = "/api/apps/6aff61c90c6ada98e05123ee/";
-        var STORAGE_KEY = KEY + ':' + APP_API_PATH;
-        var API_ORIGINS = ["https://app.base44.com", "https://base44.app"].map(function(u) { return new URL(u).origin; });
-        var REQUEST_INIT_KEYS = [
-            'method', 'headers', 'credentials', 'mode', 'cache', 'redirect',
-            'referrer', 'referrerPolicy', 'integrity', 'keepalive', 'signal', 'priority',
-        ];
-        var env = new URLSearchParams(window.location.search).get(KEY);
-        try {
-            if (env === 'dev' || env === 'prod') sessionStorage.setItem(STORAGE_KEY, env);
-            else env = sessionStorage.getItem(STORAGE_KEY);
-        } catch (e) {}
-        if (env !== 'dev' && env !== 'prod') return;
-        function pin(url) {
-            try {
-                var u = new URL(url, window.location.href);
-                var sameOrigin = u.origin === window.location.origin;
-                if (!sameOrigin && API_ORIGINS.indexOf(u.origin) === -1) return url;
-                // The app's own server routes and TanStack server functions build
-                // their SDK client from this request, so they need the selection too.
-                var appServerPath = sameOrigin && (
-                    u.pathname.startsWith('/api/') || u.pathname.startsWith('/_serverFn/')
-                );
-                if (!appServerPath && !u.pathname.startsWith(APP_API_PATH)) return url;
-                // Privileged function/agent routes trust this app's Preview host,
-                // not a dev parameter sent to the generic SDK API origin.
-                if (u.origin !== window.location.origin && (
-                    u.pathname.startsWith(APP_API_PATH + 'functions/') ||
-                    u.pathname.startsWith(APP_API_PATH + 'agents/')
-                )) {
-                    u = new URL(u.pathname + u.search + u.hash, window.location.origin);
-                }
-                u.searchParams.set(KEY, env);
-                return u.toString();
-            } catch (e) { return url; }
-        }
-        var origFetch = window.fetch;
-        window.fetch = function(input, init) {
-            if (typeof input === 'string' || input instanceof URL) {
-                return origFetch.call(this, pin(String(input)), init);
-            }
-            if (!input || !input.url) return origFetch.call(this, input, init);
-            var pinned = pin(input.url);
-            if (pinned === input.url) return origFetch.call(this, input, init);
-            try {
-                input = new Request(input, init);
-                if (!input.keepalive || !input.body) {
-                    return origFetch.call(this, new Request(pinned, input));
-                }
-                // RequestInit exposes an existing body as a stream, which Fetch
-                // forbids with keepalive. Buffer only that case, after init overrides.
-                var self = this;
-                return input.blob().then(function(body) {
-                    var rebuilt = { body: body };
-                    REQUEST_INIT_KEYS.forEach(function(key) {
-                        if (input[key] !== undefined) rebuilt[key] = input[key];
-                    });
-                    return origFetch.call(self, new Request(pinned, rebuilt));
-                });
-            } catch (error) { return Promise.reject(error); }
-        };
-        var origOpen = XMLHttpRequest.prototype.open;
-        XMLHttpRequest.prototype.open = function(method, url) {
-            arguments[1] = pin(String(url));
-            return origOpen.apply(this, arguments);
-        };
-    })();
-    </script><script defer data-preview-inject="true" data-parent-origins="https://app.base44.com https://superagent.base44.com" data-app-id="6aff61c90c6ada98e05123ee" data-preview-type="latest_preview" data-rum-app-id="db50c921-10c3-4f12-bccb-950fa174b708" data-rum-client-token="pubfe8a4f2972b412b4556fd67e77f82cb4" data-dd-site="datadoghq.com" src="https://app.base44.com/builder-bridge.js?t=1795451192"></script><script>
-    (function() {
-        var IGNORE = { SCRIPT: 1, STYLE: 1, LINK: 1, META: 1, NOSCRIPT: 1, TEMPLATE: 1 };
-        const fire = () => window.parent.postMessage({ type: 'IFRAME_CONTENT_READY' }, '*');
-        function check() {
-            var body = document.body;
-            if (!body) return false;
-            for (var idx = 0; idx < body.children.length; idx++) {
-                if (!IGNORE[body.children[idx].tagName]) return true;
-            }
-            return false;
-        }
-        function start() {
-            if (check()) { fire(); return; }
-            var observer = new MutationObserver(function() {
-                if (check()) { fire(); observer.disconnect(); }
-            });
-            observer.observe(document.documentElement, { childList: true, subtree: true });
-        }
-        if (document.body) { start(); }
-        else { document.addEventListener('DOMContentLoaded', start, { once: true }); }
-    })();
-    </script><script>
-    (function() {
-        if (window.self === window.top) return;
-        var APP_ID = "6aff61c90c6ada98e05123ee";
-        var PREVIEW_TYPE = "latest_preview";
-        var on404 = false;
-        var booted = false;
-        function detect() { return !!document.querySelector('[data-source-location^="PageNotFound:"]'); }
-        function payload() { return { app_id: APP_ID, preview_type: PREVIEW_TYPE, url_path: window.location.pathname }; }
-        function tick() {
-            var now = detect();
-            if (now && !on404) {
-                on404 = true;
-                window.parent.postMessage({ type: 'PREVIEW_PAGE_NOT_FOUND', payload: payload() }, '*');
-            } else if (!now && (on404 || !booted)) {
-                // On first tick of a fresh document, emit a cleared signal even when
-                // not currently on a 404 — the parent may have latched is404=true from
-                // a previous document at the same URL (e.g. after an iframe reload).
-                on404 = false;
-                window.parent.postMessage({ type: 'PREVIEW_PAGE_NOT_FOUND_CLEARED', payload: payload() }, '*');
-            }
-            booted = true;
-        }
-        function start() {
-            tick();
-            new MutationObserver(tick).observe(document.body, { childList: true, subtree: true });
-        }
-        if (document.body) { start(); }
-        else { document.addEventListener('DOMContentLoaded', start, { once: true }); }
-    })();
-    </script><script>
-    (function() {
-        if (window.self === window.top) return;
-        var HEADINGS = ["Your app will appear here", "Your app starts here"];
-        var shown = false;
-        var booted = false;
-        var documentId = Math.random().toString(36).slice(2);
-        function detect() {
-            var hs = document.getElementsByTagName('h1');
-            for (var i = 0; i < hs.length; i++) {
-                if (HEADINGS.indexOf((hs[i].textContent || '').trim()) !== -1) return true;
-            }
-            return false;
-        }
-        function payload() { return { app_id: "6aff61c90c6ada98e05123ee", preview_type: "latest_preview", url_path: window.location.pathname, document_id: documentId }; }
-        function tick() {
-            var now = detect();
-            if (now && !shown) {
-                shown = true;
-                window.parent.postMessage({ type: 'PREVIEW_TEMPLATE_HOME_SHOWN', payload: payload() }, '*');
-            } else if (!now && (shown || !booted)) {
-                shown = false;
-                window.parent.postMessage({ type: 'PREVIEW_TEMPLATE_HOME_CLEARED', payload: payload() }, '*');
-            }
-            booted = true;
-        }
-        function start() {
-            tick();
-            new MutationObserver(tick).observe(document.body, { childList: true, subtree: true, characterData: true });
-        }
-        if (document.body) { start(); }
-        else { document.addEventListener('DOMContentLoaded', start, { once: true }); }
-    })();
-    </script><script>
-    (function() {
-        if (window.self === window.top) return;
-        function postUnsupported(reason) {
-            window.parent.postMessage({
-                type: 'IFRAME_FIRST_CONTENTFUL_PAINT_UNSUPPORTED',
-                payload: { reason: reason, userAgent: navigator.userAgent }
-            }, '*');
-        }
-        if (typeof PerformanceObserver === 'undefined') {
-            postUnsupported('no_performance_observer');
-            return;
-        }
-        try {
-            var obs = new PerformanceObserver(function(list) {
-                var entries = list.getEntries();
-                for (var i = 0; i < entries.length; i++) {
-                    if (entries[i].name === 'first-contentful-paint') {
-                        obs.disconnect();
-                        window.parent.postMessage({ type: 'IFRAME_FIRST_CONTENTFUL_PAINT' }, '*');
-                        return;
-                    }
-                }
-            });
-            obs.observe({ type: 'paint', buffered: true });
-        } catch (e) {
-            postUnsupported('observe_threw:' + (e && e.name ? e.name : 'Error'));
-        }
-    })();
-    </script><script>
-    (function() {
-        if (window.self === window.top) return;
-        var lastUrl = window.location.href;
-        function notify() {
-            var url = window.location.href;
-            if (url === lastUrl) return;
-            lastUrl = url;
-            window.parent.postMessage({ type: 'APP_CHANGED_URL', url: url }, '*');
-        }
-        var origPush = history.pushState.bind(history);
-        history.pushState = function() { origPush.apply(history, arguments); notify(); };
-        var origReplace = history.replaceState.bind(history);
-        history.replaceState = function() { origReplace.apply(history, arguments); notify(); };
-        window.addEventListener('popstate', notify);
-        window.parent.postMessage({ type: 'APP_CHANGED_URL', url: window.location.href }, '*');
-    })();
-    </script></head>
+</head>
 <body>
 
 <div id="loader">
@@ -560,7 +263,7 @@ select option{background:#1c1d26;color:#f7f4ec}
    CONFIGURATION — set API_URL to your deployed Apps Script Web App /exec URL
    ========================================================================== */
 const VECLAR_CONFIG = {
-  API_URL: 'https://script.google.com/macros/s/AKfycbyRNlBVgt7pr5YBHqFNM2C1ZrAg2_wDTOW_g5m4jkLrTxHp4f6V-pz_UPk-_02PFKzVNg/exec',
+  API_URL: 'https://script.google.com/macros/s/AKfycbyRUoD1a9w16XNVr4ExJ6d_Kl2oEYW0SHQitK8nivt9PHGIkIgL94aLkaLIBxAqQOo_Qw/exec',
   LOGO_URL: 'https://raw.githubusercontent.com/veclartechnologies/nexus/refs/heads/main/logo_vt.png'
 };
 
@@ -610,15 +313,12 @@ function pkt(v){
 const $ = id => document.getElementById(id);
 
 /* -------------------------------- state ---------------------------------- */
-const STAGES = ['Full Name','Location','Education','Organization','Experience','Employment','Campaigns','Age','Gender','Accent','Assessment','Resume','Conditions','Contact','Review'];
-const STEPS = ['name','location','education','organization','experience','employment','campaigns','age','gender','accent','audio','resume','acknowledgments','contact','review'];
+const STAGES = ['Resume','Full Name','Assessment','Conditions','Review'];
+const STEPS = ['resume','name','audio','acknowledgments','review'];
 const REVIEW_STEP = STEPS.length - 1;
 let boot = null;
 const blankData = () => ({
-  fullName:'', city:'', area:'', distance:null, distanceAvailable:false, distanceReason:'', mapUrl:'', commuteConfirmed:false,
-  education:'', previousOrganization:'', experienceYears:'0', experienceMonths:'0',
-  employmentStatus:'', trainingBatch:'', campaigns:[], campaignOther:'',
-  age:'', gender:'', accentProficiency:'',
+  fullName:'',
   audioFileId:'', audioDuration:0, audioSizeKB:0,
   resumeFileId:'', resumeName:'', resumeSizeKB:0,
   acknowledgments:{ onsite:false, hours:false, truthful:false },
@@ -656,26 +356,6 @@ function blackout(text, ms, preload){
     setTimeout(() => { clearInterval(iv); m.textContent = text; b.classList.remove('on'); setTimeout(resolve, 420); }, ms);
   });
 }
-function comboHTML(name, placeholder, value){ return '<div class="combo" data-combo="' + name + '"><input type="text" id="f_' + name + '" autocomplete="off" placeholder="' + esc(placeholder) + '" value="' + esc(value || '') + '"><div class="combo-list" hidden></div></div>'; }
-function bindCombo(name, optionsFn, onPick){
-  const root = document.querySelector('[data-combo="' + name + '"]'); if (!root || root.dataset.bound) return;
-  root.dataset.bound = '1';
-  const input = root.querySelector('input'), list = root.querySelector('.combo-list');
-  const draw = () => {
-    const q = input.value.toLowerCase();
-    const items = optionsFn().filter(o => o.toLowerCase().indexOf(q) !== -1).slice(0, 80);
-    list.innerHTML = items.length ? items.map(o => '<button type="button" class="combo-item" data-v="' + esc(o) + '">' + esc(o) + '</button>').join('') : '<div class="combo-empty">No match — try another spelling</div>';
-    list.hidden = false;
-  };
-  input.addEventListener('focus', draw);
-  input.addEventListener('input', () => { onPick(input.value, false); draw(); });
-  list.addEventListener('click', e => { const b = e.target.closest('.combo-item'); if (!b) return; input.value = b.dataset.v; list.hidden = true; onPick(b.dataset.v, true); });
-  document.addEventListener('click', e => { if (!root.contains(e.target)) list.hidden = true; });
-}
-const cityNames = () => (boot ? boot.locations.map(l => l.city) : []);
-const areaNames = city => { if (!boot) return []; const c = boot.locations.find(l => l.city === city); return c ? c.areas : []; };
-
-/* ------------------------------ bootstrap -------------------------------- */
 async function init(){
   $('brandImg').src = VECLAR_CONFIG.LOGO_URL;
   const resumed = loadDraft();
@@ -795,98 +475,29 @@ function head(stepIdx, title, sub){
 }
 function renderStep(){
   const d = state.data, s = STEPS[state.step];
-  if (s === 'name') return '<div class="card">' + head(0, 'What is your full name?', 'Use the name exactly as it appears on your official documents.') +
+
+  if (s === 'resume') return '<div class="card">' + head(0, 'Upload your latest resume', 'PDF only, up to ' + (boot.limits.maxResumeMB) + ' MB.') +
+    '<div id="resumeBox">' + resumeHTML() + '</div>' + navHTML() + '</div>';
+
+  if (s === 'name') return '<div class="card">' + head(1, 'What is your full name?', 'Use the name exactly as it appears on your official documents.') +
     '<div class="field"><label for="f_name">Full name</label><input type="text" id="f_name" value="' + esc(d.fullName) + '" placeholder="e.g. Ahmed Raza Khan" autocomplete="name"></div>' + navHTML() + '</div>';
 
-  if (s === 'location') return '<div class="card">' + head(1, 'Where do you currently live?', 'Select your city and residential area.') +
-    '<div class="field"><label>City</label>' + comboHTML('city', 'Search your city', d.city) + '</div>' +
-    '<div class="field"><label>Residential area</label>' + comboHTML('area', d.city ? 'Search your area' : 'Select a city first', d.area) + '</div>' +
-    '<div id="distBox">' + distHTML() + '</div>' + navHTML() + '</div>';
-
-  if (s === 'education') return '<div class="card">' + head(2, 'What is your highest level of education?', 'Select the highest qualification you have completed.') +
-    '<div class="opts">' + boot.education.map(o => optHTML('edu', o, d.education === o)).join('') + '</div>' + navHTML() + '</div>';
-
-  if (s === 'organization') return '<div class="card">' + head(3, 'Which organization did you last work for?', 'Enter the name of the company or organization you worked for most recently.') +
-    '<div class="field"><label for="f_org">Organization</label><input type="text" id="f_org" value="' + esc(d.previousOrganization) + '" placeholder="e.g. Your Last Employer Name" autocomplete="organization"></div>' + navHTML() + '</div>';
-
-  if (s === 'experience') {
-    const years = ['0','1','2','3','4','5','6','7','8','9','10','10+'];
-    return '<div class="card">' + head(4, 'How long have you been working professionally?', 'Count your total professional experience in US Campaigns, including your current role.') +
-      '<div class="field"><label>Years</label><select id="f_years">' + years.map(y => '<option value="' + y + '"' + (d.experienceYears === y ? ' selected' : '') + '>' + (y === '10+' ? 'More than 10' : y) + '</option>').join('') + '</select></div>' +
-      '<div class="field"><label>Months</label><select id="f_months">' + Array.from({length:11}, (_, i) => i).map(m => '<option value="' + m + '"' + (String(d.experienceMonths) === String(m) ? ' selected' : '') + '>' + m + '</option>').join('') + '</select></div>' + navHTML() + '</div>';
-  }
-
-  if (s === 'employment') return '<div class="card">' + head(5, 'Are you currently employed?', 'This helps us decide the training batch to put you in if you get selected.') +
-    '<div class="opts"><button class="opt ' + (d.employmentStatus === 'Yes' ? 'sel' : '') + '" data-emp="Yes"><span class="dot"></span><span>Yes, I am employed</span></button>' +
-    '<button class="opt ' + (d.employmentStatus === 'No' ? 'sel' : '') + '" data-emp="No"><span class="dot"></span><span>No, I am not employed</span></button></div>' +
-    '<div id="batchBox" style="margin-top:18px">' + batchHTML() + '</div>' + navHTML() + '</div>';
-
-  if (s === 'campaigns') {
-    return '<div class="card">' + head(6, 'Which campaign types have you worked on?', 'Select every campaign type you have real experience with.') +
-      '<div class="field"><input type="text" id="campSearch" placeholder="Search campaign types…" autocomplete="off"></div>' +
-      '<div class="opts" id="campList" style="max-height:330px;overflow:auto;padding-right:4px">' + campOptsHTML() + '</div>' +
-      '<div class="field" id="otherWrap" style="margin-top:16px;' + (d.campaigns.includes('Other') ? '' : 'display:none') + '"><label for="f_other">Tell us about the other campaign type</label><input type="text" id="f_other" value="' + esc(d.campaignOther) + '" placeholder="e.g. Solar appointment setting"></div>' + navHTML() + '</div>';
-  }
-
-  if (s === 'age') return '<div class="card">' + head(7, 'How old are you?', 'You must be at least 18 years old to apply.') +
-    '<div class="field"><label for="f_age">Age</label><input type="number" id="f_age" min="18" max="70" inputmode="numeric" value="' + esc(d.age) + '" placeholder="e.g. 24"></div>' + navHTML() + '</div>';
-
-  if (s === 'gender') return '<div class="card">' + head(8, 'What is your gender?', 'This is for our records only and never affects your application.') +
-    '<div class="opts">' + boot.genders.map(g => optHTML('gender', g, d.gender === g)).join('') + '</div>' + navHTML() + '</div>';
-
-  if (s === 'accent') return '<div class="card">' + head(9, 'How would you rate your American English accent?', 'Be honest — this helps us assess your communication skills, accent, and body language.') +
-    '<div class="opts">' + boot.accents.map(a => optHTML('accent', a, d.accentProficiency === a)).join('') + '</div>' + navHTML() + '</div>';
-
-  if (s === 'audio') return '<div class="card">' + head(10, 'Voice assessment', 'Read the pitch below aloud. Speak naturally, as you would on a real call.') +
+  if (s === 'audio') return '<div class="card">' + head(2, 'Voice assessment', 'Read the pitch below aloud. Speak naturally, as you would on a real call.') +
     '<div class="tip"><b>Tip:</b>Speaking clearly and confidently in an American accent can improve your acceptance rate.</div>' +
     '<div class="script" style="margin-top:14px">' + SCRIPT_HTML + '</div>' +
     '<div id="audioStatus" style="margin-top:18px">' + audioStatusHTML() + '</div>' + navHTML() + '</div>';
 
-  if (s === 'resume') return '<div class="card">' + head(11, 'Upload your latest resume', 'PDF only, up to ' + (boot.limits.maxResumeMB) + ' MB.') +
-    '<div id="resumeBox">' + resumeHTML() + '</div>' + navHTML(null, 'Looks good') + '</div>';
-
-  if (s === 'acknowledgments') return '<div class="card">' + head(12, 'Employment conditions', 'Please confirm each point. All three are required to submit your application.') +
+  if (s === 'acknowledgments') return '<div class="card">' + head(3, 'Employment conditions', 'Please confirm each point. All three are required to submit your application.') +
     '<div class="opts">' + boot.ackText.map((t, i) => {
       const k = ['onsite','hours','truthful'][i];
       return '<button class="opt ' + (d.acknowledgments[k] ? 'sel' : '') + '" data-ack="' + k + '"><span class="chk"></span><span>' + esc(t) + '</span></button>';
     }).join('') + '</div>' + navHTML() + '</div>';
-
-  if (s === 'contact') return '<div class="card">' + head(13, 'How can we reach you?', 'We will use these details to reach you out if you are shortlisted.') +
-    '<div class="field"><label for="f_whatsapp">WhatsApp number</label><input type="tel" id="f_whatsapp" value="' + esc(d.whatsapp) + '" placeholder="0300 1234567" inputmode="tel"></div>' +
-    '<div class="field"><label for="f_email">Email address</label><input type="email" id="f_email" value="' + esc(d.email) + '" placeholder="you@example.com" inputmode="email"></div>' + navHTML() + '</div>';
 
   return renderReview();
 }
 
 const SCRIPT_HTML = '<span class="role">You (BDE)</span>“… that’s really where we stand apart from traditional advertising. Instead of spending thousands of dollars each month, hoping an online campaign performs well, our partners receive verified buyer and seller opportunities generated through targeted marketing efforts. We work with a limited number of agents in each market, provide appointment setting and live transfers, and even offer reimbursement options if agreed performance benchmarks are not achieved. This allows agents to invest with greater confidence, while focusing more on closing transactions, and building client relationships.”';
 
-function optHTML(group, value, selected){
-  return '<button class="opt ' + (selected ? 'sel' : '') + '" data-group="' + group + '" data-value="' + esc(value) + '"><span class="dot"></span><span>' + esc(value) + '</span></button>';
-}
-function distHTML(){
-  const d = state.data;
-  if (!d.city || !d.area) return '<div class="hint">Choose your city and area to estimate your one-way commute.</div>';
-  if (d.distanceAvailable) return '<div class="dist"><div><b>≈ ' + d.distance + ' km</b><span>Approximate one-way road distance to our office</span></div>' +
-    (d.mapUrl ? '<a class="btn btn-g btn-sm" style="margin-left:auto;flex:none;text-decoration:none" href="' + esc(d.mapUrl) + '" target="_blank" rel="noopener">Google Maps</a>' : '') + '</div>';
-  if (d.distanceReason) return '<div class="dist warn"><div><b>Unavailable</b><span>' + esc(d.distanceReason) + '</span></div></div>';
-  return '<div class="hint">Calculating your commute distance…</div>';
-}
-function batchHTML(){
-  const d = state.data, list = boot.batches || [];
-  if (!list.length) return '<div class="banner">No training batch is currently open. Please contact us.</div>';
-  if (!d.employmentStatus) return '<div class="hint">Select an option above to continue.</div>';
-  /* an unemployed candidate is never shown a batch */
-  if (d.employmentStatus === 'No') return '';
-  return '<label style="display:block;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:#a49b83;margin-bottom:10px;font-family:Poppins,sans-serif">Preferred training batch</label><div class="opts">' +
-    list.map(b => '<button class="opt ' + (d.trainingBatch === b.date ? 'sel' : '') + '" data-batch="' + b.date + '"><span class="dot"></span><span>' + esc(b.label) +
-      '<small>Sessions start ' + esc(b.startTime || '07:00') + ' PM</small></span></button>').join('') + '</div>' +
-    '<div class="tip" style="margin-top:14px">Training runs <b>daily for approximately 1 hour 30 minutes, starting 07:00 PM</b>. Your selection is a <b>preference only</b> — it does not confirm employment.</div>';
-}
-function campOptsHTML(){
-  const d = state.data, q = (d._campQuery || '').toLowerCase();
-  return boot.campaigns.filter(c => c.toLowerCase().indexOf(q) !== -1)
-    .map(c => '<button class="opt ' + (d.campaigns.includes(c) ? 'sel' : '') + '" data-camp="' + esc(c) + '"><span class="chk"></span><span>' + esc(c) + '</span></button>').join('');
-}
 function audioStatusHTML(){
   const d = state.data;
   if (d.audioFileId || rec.fileId) return '<div class="okrow"><div><b>Recording saved</b><span>' + fmtTime(d.audioDuration || rec.duration) + ' · ' + (d.audioSizeKB || rec.sizeKB || 0) + ' KB · uploaded to your application</span></div></div>';
@@ -903,27 +514,18 @@ function renderReview(){
   const d = state.data;
   const sec = (title, step, rows) => '<div class="review-sec"><header><h4>' + title + '</h4><button class="edit" data-edit="' + step + '">Edit</button></header><dl class="kv">' +
     rows.map(r => '<dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1] || '—') + '</dd>').join('') + '</dl></div>';
-  const campRows = [['Campaigns', d.campaigns.join(', ')]];
-  if (d.campaigns.includes('Other')) campRows.push(['Other details', d.campaignOther]);
-  return '<div class="card"><div class="stepno">Step 15 of 15</div><h1>Review your application</h1><p class="sub">Check everything carefully. You can edit any section before submitting — you will come straight back here.</p>' +
-    sec('Personal information', 0, [['Full name', d.fullName], ['Age', d.age], ['Gender', d.gender], ['Accent', d.accentProficiency]]) +
-    sec('Location & commute', 1, [['City', d.city], ['Area', d.area], ['Commute', d.distanceAvailable ? d.distance + ' km one way' : 'Unavailable']]) +
-    sec('Education', 2, [['Highest level', d.education]]) +
-    sec('Work experience', 3, [['Last organization', d.previousOrganization], ['Experience', experienceText()]]) +
-    sec('Employment & batch', 5, [['Currently employed', d.employmentStatus]].concat(d.employmentStatus === 'No' ? [] : [['Preferred batch', batchLabelOf(d.trainingBatch)]])) +
-    sec('Campaign experience', 6, campRows) +
-    sec('Audio assessment', 10, [['Recording', d.audioFileId ? fmtTime(d.audioDuration) + ' recorded and uploaded' : 'Not uploaded']]) +
-    sec('Resume', 11, [['File', d.resumeName], ['Size', d.resumeSizeKB ? d.resumeSizeKB + ' KB' : '—']]) +
-    sec('Conditions', 12, [['On-site acknowledged', d.acknowledgments.onsite ? 'Yes' : 'No'], ['Working hours acknowledged', d.acknowledgments.hours ? 'Yes' : 'No'], ['Accuracy confirmed', d.acknowledgments.truthful ? 'Yes' : 'No']]) +
-    sec('Contact', 13, [['WhatsApp', d.whatsapp], ['Email', d.email]]) +
+  return '<div class="card"><div class="stepno">Step ' + STEPS.length + ' of ' + STEPS.length + '</div><h1>Review your application</h1><p class="sub">Check everything carefully. You can edit any section before submitting — you will come straight back here.</p>' +
+    sec('Resume', 0, [['File', d.resumeName], ['Size', d.resumeSizeKB ? d.resumeSizeKB + ' KB' : '—']]) +
+    sec('Personal information', 1, [['Full name', d.fullName]]) +
+    sec('Audio assessment', 2, [['Recording', d.audioFileId ? fmtTime(d.audioDuration) + ' recorded and uploaded' : 'Not uploaded']]) +
+    sec('Conditions', 3, [['On-site acknowledged', d.acknowledgments.onsite ? 'Yes' : 'No'], ['Working hours acknowledged', d.acknowledgments.hours ? 'Yes' : 'No'], ['Accuracy confirmed', d.acknowledgments.truthful ? 'Yes' : 'No']]) +
+    '<div class="review-sec"><header><h4>Contact details</h4></header>' +
+      '<div class="field"><label for="f_whatsapp">WhatsApp number</label><input type="tel" id="f_whatsapp" value="' + esc(d.whatsapp) + '" placeholder="0300 1234567" inputmode="tel"></div>' +
+      '<div class="field"><label for="f_email">Email address</label><input type="email" id="f_email" value="' + esc(d.email) + '" placeholder="you@example.com" inputmode="email"></div>' +
+      '<div class="hint">We only use these to contact you about your application.</div>' +
+    '</div>' +
     '<div class="err" id="stepErr"></div><div class="foot">By submitting you confirm the information above is accurate. We collect only what is needed to assess your application for this role — see the <button type="button" id="privacyBtn">privacy notice</button>.</div></div>';
 }
-function experienceText(){
-  const d = state.data;
-  const y = d.experienceYears === '10+' ? 'More than 10 years' : d.experienceYears + ' year' + (d.experienceYears === '1' ? '' : 's');
-  return y + ' ' + d.experienceMonths + ' month' + (String(d.experienceMonths) === '1' ? '' : 's');
-}
-function batchLabelOf(date){ const b = (boot.batches || []).find(x => x.date === date); return b ? b.label : date; }
 function fmtTime(sec){ const s = Math.max(0, Math.round(sec)); return String(Math.floor(s / 60)).padStart(2,'0') + ':' + String(s % 60).padStart(2,'0'); }
 
 /* -------------------------------- binding -------------------------------- */
@@ -933,38 +535,7 @@ function bindStep(){
   if (back) back.onclick = () => { state.editing = null; state.step = Math.max(0, state.step - 1); saveDraft(); render(true); window.scrollTo({ top:0, behavior:'smooth' }); };
   if (next) next.onclick = () => advance(next);
 
-  document.querySelectorAll('[data-group]').forEach(btn => btn.onclick = () => {
-    d[btn.dataset.group === 'edu' ? 'education' : btn.dataset.group === 'gender' ? 'gender' : 'accentProficiency'] = btn.dataset.value;
-    saveDraft(); render(false);
-  });
-
   if (s === 'name') { const i = $('f_name'); i.oninput = () => { d.fullName = i.value; }; }
-  if (s === 'location') {
-    bindCombo('city', cityNames, (val, picked) => {
-      if (picked) { d.city = val; d.area = ''; d._distKey = ''; d.distanceAvailable = false; d.distance = null; d.distanceReason = ''; d.mapUrl = ''; d.commuteConfirmed = false; saveDraft(); render(false); }
-      else { d.city = val; }
-    });
-    bindCombo('area', () => areaNames(d.city), (val, picked) => { d.area = val; if (picked) calculateDistance(); });
-  }
-  if (s === 'organization') { const i = $('f_org'); i.oninput = () => { d.previousOrganization = i.value; }; }
-  if (s === 'experience') {
-    $('f_years').onchange = e => { d.experienceYears = e.target.value; saveDraft(); };
-    $('f_months').onchange = e => { d.experienceMonths = e.target.value; saveDraft(); };
-  }
-  if (s === 'employment') {
-    document.querySelectorAll('[data-emp]').forEach(b => b.onclick = () => {
-      d.employmentStatus = b.dataset.emp;
-      if (b.dataset.emp === 'No') d.trainingBatch = '';
-      saveDraft(); render(false);
-    });
-    document.querySelectorAll('[data-batch]').forEach(b => b.onclick = () => { d.trainingBatch = b.dataset.batch; saveDraft(); render(false); });
-  }
-  if (s === 'campaigns') {
-    bindCampaigns();
-    $('campSearch').oninput = e => { d._campQuery = e.target.value; $('campList').innerHTML = campOptsHTML(); bindCampaigns(); };
-    const o = $('f_other'); if (o) o.oninput = () => { d.campaignOther = o.value; };
-  }
-  if (s === 'age') { const i = $('f_age'); i.oninput = () => { d.age = i.value; }; }
   if (s === 'acknowledgments') {
     document.querySelectorAll('[data-ack]').forEach(b => b.onclick = () => {
       d.acknowledgments[b.dataset.ack] = !d.acknowledgments[b.dataset.ack];
@@ -972,13 +543,11 @@ function bindStep(){
     });
     syncAckNext();
   }
-  if (s === 'contact') {
-    $('f_whatsapp').oninput = e => { d.whatsapp = e.target.value; };
-    $('f_email').oninput = e => { d.email = e.target.value; };
-  }
   if (s === 'resume') bindResume();
   if (s === 'audio') { syncRecBar(); }
   if (s === 'review') {
+    $('f_whatsapp').oninput = e => { d.whatsapp = e.target.value; };
+    $('f_email').oninput = e => { d.email = e.target.value; };
     document.querySelectorAll('[data-edit]').forEach(b => b.onclick = () => {
       state.editing = REVIEW_STEP;
       state.step = Number(b.dataset.edit);
@@ -993,49 +562,6 @@ function syncAckNext(){
   const a = state.data.acknowledgments;
   n.disabled = !(a.onsite && a.hours && a.truthful);
 }
-function bindCampaigns(){
-  document.querySelectorAll('[data-camp]').forEach(b => b.onclick = () => {
-    const d = state.data, v = b.dataset.camp, i = d.campaigns.indexOf(v);
-    if (i === -1) d.campaigns.push(v); else d.campaigns.splice(i, 1);
-    saveDraft(); $('campList').innerHTML = campOptsHTML(); bindCampaigns();
-    $('otherWrap').style.display = d.campaigns.includes('Other') ? '' : 'none';
-  });
-}
-
-/* ---------------------------- screen history ----------------------------- */
-/* The device back button returns to the screen the visitor actually came from
- * — for example the step they just edited from the review page — instead of
- * simply stepping the wizard backwards. */
-function screenState(){
-  return { mode: state.mode, step: state.step, editing: state.editing };
-}
-function pushScreen(){
-  try { history.pushState({ vtl: screenState() }, ''); } catch (e) { /* ignore */ }
-}
-function replaceScreen(){
-  try { history.replaceState({ vtl: screenState() }, ''); } catch (e) { /* ignore */ }
-}
-function restoreScreen(s){
-  state.mode = s.mode;
-  state.step = Math.min(Number(s.step) || 0, REVIEW_STEP);
-  state.editing = s.editing == null ? null : Number(s.editing);
-  if (state.mode === 'track') state.track = { email: state.data.email || '', result: null };
-  saveDraft();
-  render(false);
-  window.scrollTo({ top:0 });
-}
-window.addEventListener('popstate', e => {
-  if (e.state && e.state.vtl) restoreScreen(e.state.vtl);
-});
-
-/* ------------------------------ navigation ------------------------------- */
-function advanceTo(idx, animate){
-  state.step = Math.min(idx, REVIEW_STEP);
-  pushScreen();
-  saveDraft();
-  render(animate);
-  window.scrollTo({ top:0, behavior:'smooth' });
-}
 async function advance(btn){
   hideErr();
   const s = STEPS[state.step], d = state.data;
@@ -1044,49 +570,11 @@ async function advance(btn){
     if (d.fullName.length < 3) return showErr('Please enter your full name.');
     if (!/^[A-Za-z\u00C0-\u024F' .-]+$/.test(d.fullName)) return showErr('Please use letters only in your name.');
   }
-  if (s === 'location') {
-    if (!d.city) return showErr('Please select your city.');
-    if (!d.area) return showErr('Please select your residential area.');
-    /* the distance was already calculated when the area was chosen — never
-     * recalculate it here, just confirm the commute */
-    if (!distanceShown()) await calculateDistance();
-    if (!d.commuteConfirmed) { commuteModal(); return; }
-  }
-  if (s === 'education' && !d.education) return showErr('Please select your highest level of education.');
-  if (s === 'organization') {
-    d.previousOrganization = (d.previousOrganization || '').trim();
-    if (d.previousOrganization.length < 2) return showErr('Please enter the organization you last worked for.');
-  }
-  if (s === 'employment') {
-    if (!d.employmentStatus) return showErr('Please tell us whether you are currently employed.');
-    if (d.employmentStatus === 'Yes' && !d.trainingBatch) return showErr('Please choose your preferred training batch.');
-  }
-  if (s === 'campaigns') {
-    if (!d.campaigns.length) return showErr('Please select at least one campaign type.');
-    if (d.campaigns.includes('Other') && !(d.campaignOther || '').trim()) return showErr('Please describe the other campaign type.');
-  }
-  if (s === 'age') {
-    const age = parseInt(d.age, 10);
-    if (isNaN(age)) return showErr('Please enter your age.');
-    if (age < 18) return showErr('You must be at least 18 years old to apply.');
-    if (age > 70) return showErr('Please enter a valid age.');
-  }
-  if (s === 'gender' && !d.gender) return showErr('Please select an option.');
-  if (s === 'accent') {
-    if (!d.accentProficiency) return showErr('Please rate your American English accent.');
-    if (d.accentProficiency === 'None' && !d._accentAcknowledged) { accentWarning(); return; }
-  }
   if (s === 'audio' && !d.audioFileId) return showErr('Please record and save your spoken English assessment before continuing.');
   if (s === 'resume' && !d.resumeFileId) return showErr('Please upload your resume before continuing.');
   if (s === 'acknowledgments') {
     const a = d.acknowledgments;
     if (!a.onsite || !a.hours || !a.truthful) return showErr('Please accept all three acknowledgments.');
-  }
-  if (s === 'contact') {
-    d.whatsapp = ($('f_whatsapp').value || '').trim();
-    d.email = ($('f_email').value || '').trim();
-    if (!/^(?:\+?92|0)?3\d{9}$/.test(d.whatsapp.replace(/[\s-]/g, ''))) return showErr('Enter a valid mobile number, e.g. 0300 1234567.');
-    if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(d.email)) return showErr('Enter a valid email address.');
   }
 
   /* editing an earlier section from the review page returns straight to it */
@@ -1100,95 +588,16 @@ async function advance(btn){
     return;
   }
 
-  if (s === 'campaigns' && d.campaigns.includes('Realtor Lead Generation')) {
-    await blackout('Perfect! We\u2019re on the same boat.', 3000, () => advanceTo(state.step + 1, false));
-    return;
-  }
-  if (s === 'accent' && (d.accentProficiency === 'Good' || d.accentProficiency === 'Exceptional')) {
-    await blackout('Let\u2019s find out if that\u2019s true.', 3000, () => advanceTo(state.step + 1, false));
-    return;
-  }
   advanceTo(state.step + 1, true);
 }
 
-/* -------------------------------- modals --------------------------------- */
-function commuteModal(){
-  const d = state.data;
-  const dist = d.distanceAvailable ? '<b>' + d.distance + ' km</b>' : '<b>unavailable</b>';
-  modal('<h3>Confirm your commute</h3><p>This is an on-site position at our DHA Phase 1, Rawalpindi office. Your daily commute to the office will be approximately ' + dist + ' one way. Are you comfortable with it?</p>' +
-    '<div class="row"><button class="btn btn-ok" id="mYes">Yes, I am comfortable</button><button class="btn btn-bad" id="mNo">Cancel application</button></div>');
-  $('mYes').onclick = () => { state.data.commuteConfirmed = true; closeModal(); saveDraft(); advanceTo(state.step + 1, true); };
-  $('mNo').onclick = cancelModal;
-}
-function cancelModal(){
-  modal('<h3>Cancel your application?</h3><p>Are you sure you want to cancel your application? All entered information will be cleared.</p>' +
-    '<div class="row"><button class="btn btn-bad" id="cYes">Yes, cancel application</button><button class="btn btn-g" id="cNo">No, continue application</button></div>');
-  $('cNo').onclick = () => { closeModal(); saveDraft(); };
-  $('cYes').onclick = async () => {
-    closeModal();
-    const ids = [state.data.audioFileId, state.data.resumeFileId].filter(Boolean);
-    for (const id of ids) { try { await API.call('deleteUpload', { submissionToken: TOKEN, fileId: id }); } catch(e){} }
-    resetApplication();
-  };
-}
-function resetApplication(){
-  clearDraft();
-  state.data = blankData();
-  state.data.acknowledgments = { onsite:false, hours:false, truthful:false };
-  rec.fileId = null; rec.duration = 0; rec.blob = null; rec.url = null; rec.elapsed = 0; rec.state = 'idle';
-  state.step = 0; state.editing = null; state.mode = 'jd';
-  replaceScreen();
-  render(true);
-  window.scrollTo({ top:0 });
-}
-function accentWarning(){
-  modal('<h3>Just so you know</h3><p>Candidates with no American English accent proficiency may have lower chances of acceptance for this position. Would you still like to continue?</p>' +
-    '<div class="row"><button class="btn btn-p" id="aYes">Yes, continue</button><button class="btn btn-g" id="aNo">No, cancel application</button></div>');
-  $('aYes').onclick = () => { closeModal(); state.data._accentAcknowledged = true; saveDraft(); advance($('nextBtn')); };
-  $('aNo').onclick = cancelModal;
-}
 function privacyModal(){
-  modal('<h3>Privacy notice</h3><p>We collect your name, location, education, work history, age, gender, accent self-rating, a short voice recording, your resume, and your contact details. We use this information only to assess your application for the Business Development Executive role and to contact you about it.</p>' +
+  modal('<h3>Privacy notice</h3><p>We collect your name, a short voice recording, your resume, and your contact details. We use this information only to assess your application for the Business Development Executive role and to contact you about it.</p>' +
     '<p>Your resume and recording are stored in our Google Workspace and are only opened by authorised Veclar Technologies HR staff. We do not sell your data, and we do not use automated scoring based on your voice, age or gender. You can request deletion by contacting our recruitment team.</p>' +
     '<div class="row"><button class="btn btn-p" id="pClose">Close</button></div>');
   $('pClose').onclick = closeModal;
 }
 
-/* ------------------------------- distance -------------------------------- */
-let distanceTimer = null;
-/* true once the distance for the current city + area has been calculated */
-function distanceShown(){
-  const d = state.data;
-  return d._distKey === d.city + '|' + d.area && (d.distanceAvailable || !!d.distanceReason);
-}
-function calculateDistance(){
-  const d = state.data;
-  if (!d.city || !d.area) return Promise.resolve();
-  const key = d.city + '|' + d.area;
-  if (d._distKey === key && (d.distanceAvailable || d.distanceReason)) return Promise.resolve();
-  d._distKey = key;
-  d.distanceAvailable = false; d.distance = null; d.distanceReason = ''; d.commuteConfirmed = false;
-  const box = $('distBox'); if (box) box.innerHTML = distHTML();
-  return new Promise(resolve => {
-    clearTimeout(distanceTimer);
-    distanceTimer = setTimeout(async () => {
-      try {
-        const r = await API.call('distance', { city: d.city, area: d.area });
-        d.distanceAvailable = !!r.available;
-        d.distance = r.available ? r.km : null;
-        d.distanceReason = r.available ? '' : (r.reason || 'We could not estimate a route for this area.');
-        d.mapUrl = r.available ? (r.mapUrl || '') : '';
-      } catch (err) {
-        d.distanceReason = err.message;
-      }
-      saveDraft();
-      const b2 = $('distBox'); if (b2) b2.innerHTML = distHTML();
-      resolve();
-    }, 150);
-  });
-}
-
-/* ------------------------------- recording ------------------------------- */
 function syncRecBar(){
   const mic = $('recMic'), save = $('recSave'), reset = $('recReset');
   if (!mic) return;
@@ -1360,11 +769,13 @@ async function submitApplication(){
   hideErr();
   const btn = $('submitBtn');
   const d = state.data;
+  d.whatsapp = (($('f_whatsapp') && $('f_whatsapp').value) || '').trim();
+  d.email = (($('f_email') && $('f_email').value) || '').trim();
+  if (!/^(?:\+?92|0)?3\d{9}$/.test(d.whatsapp.replace(/[\s-]/g, ''))) return showErr('Enter a valid mobile number, e.g. 0300 1234567.');
+  if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(d.email)) return showErr('Enter a valid email address.');
+  saveDraft();
   const payload = {
-    fullName: d.fullName, city: d.city, area: d.area, education: d.education,
-    previousOrganization: d.previousOrganization, experienceYears: d.experienceYears, experienceMonths: d.experienceMonths,
-    employmentStatus: d.employmentStatus, trainingBatch: d.trainingBatch, campaigns: d.campaigns, campaignOther: d.campaignOther,
-    age: d.age, gender: d.gender, accentProficiency: d.accentProficiency,
+    fullName: d.fullName,
     audioFileId: d.audioFileId, audioDuration: d.audioDuration,
     resumeFileId: d.resumeFileId, resumeName: d.resumeName, resumeSizeKB: d.resumeSizeKB,
     acknowledgments: d.acknowledgments, ackVersion: boot.ackVersion, whatsapp: d.whatsapp, email: d.email
@@ -1426,7 +837,7 @@ function renderTrackResult(){
   const a = r.application || {};
   box.innerHTML = '<div class="review-sec" style="margin-top:4px"><header><h4>Application found</h4></header>' +
     '<dl class="kv"><dt>Application ID</dt><dd>' + esc(a.applicationId) + '</dd><dt>Status</dt><dd><span class="sbadge s-' + String(a.status || '').replace(/\s/g,'') + '">' + esc(a.status) + '</span></dd>' +
-    '<dt>Preferred batch</dt><dd>' + esc(a.preferredBatchLabel || 'Not selected') + '</dd><dt>Training batch</dt><dd>' + esc(a.trainingBatchLabel || 'Not assigned yet') + '</dd><dt>Submitted (PKT)</dt><dd>' + esc(pkt(a.submittedAt)) + '</dd></dl></div>' +
+    '<dt>Training batch</dt><dd>' + esc(a.trainingBatchLabel || 'Not assigned yet') + '</dd><dt>Submitted (PKT)</dt><dd>' + esc(pkt(a.submittedAt)) + '</dd></dl></div>' +
     '<div class="okrow" style="margin-top:12px"><div><b>Status email sent</b><span>We emailed your current status to ' + esc(a.email || '') + '.</span></div></div>';
 }
 async function checkStatus(){
