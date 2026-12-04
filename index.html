@@ -505,7 +505,7 @@ function renderStep(){
     '<div class="field"><label for="f_name">Full name</label><input type="text" id="f_name" value="' + esc(d.fullName) + '" placeholder="e.g. Ahmed Raza Khan" autocomplete="name"></div>' + navHTML() + '</div>';
 
   if (s === 'audio') return '<div class="card">' + head(2, 'Voice assessment', 'Read the pitch below aloud. Speak naturally, as you would on a real call.') +
-    '<div class="tip"><b>Tip:</b>Speaking clearly and confidently in an American accent can improve your acceptance rate.</div>' +
+    '<div class="tip"><b>Tip: </b>Speaking clearly and confidently in an American accent can improve your acceptance rate.</div>' +
     '<div class="script" style="margin-top:14px">' + SCRIPT_HTML + '</div>' +
     '<div id="audioStatus" style="margin-top:18px">' + audioStatusHTML() + '</div>' + navHTML() + '</div>';
 
@@ -518,7 +518,7 @@ function renderStep(){
   return renderReview();
 }
 
-const SCRIPT_HTML = '<span class="role">You (BDE)</span>“… that’s really where we stand apart from traditional advertising. Instead of spending thousands of dollars each month, hoping an online campaign performs well, our partners receive verified buyer and seller opportunities generated through targeted marketing efforts. We work with a limited number of agents in each market, provide appointment setting and live transfers, and even offer reimbursement options if agreed performance benchmarks are not achieved. This allows agents to invest with greater confidence, while focusing more on closing transactions, and building client relationships.”';
+const SCRIPT_HTML = '<span class="role">You (BDE)</span>“...and that’s the core of what we do. As a 3-year-old digital referral network and marketing agency, we partner with licensed US brokerages to generate compliant buyer and seller leads through geotargeted web, social, and paid campaigns. Before anything hits your desk, every prospect fills out a detailed questionnaire and gets vetted by our internal ISA team to verify their exact intent and timeline. We filter out the tire-kickers so you only receive fully qualified leads—delivered straight to you via live transfer, scheduled appointment, or your dedicated CRM portal.”';
 
 function audioStatusHTML(){
   const d = state.data;
